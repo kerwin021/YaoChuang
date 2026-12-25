@@ -196,33 +196,12 @@ private struct SessionControls: View {
         panel.transition(.opacity.combined(with: .move(edge: .trailing)))
         Rectangle().fill(.white.opacity(0.18)).frame(width: 1, height: 50)
       }
-      Button {
-        toggle(!expanded)
-      } label: {
-        VStack(spacing: 7) {
-          Circle().fill(statusColor).frame(width: 6, height: 6)
-          Image(systemName: expanded ? "chevron.right" : "chevron.left")
-            .font(.system(size: 12, weight: .semibold))
-          HStack(spacing: 2) {
-            ForEach(0..<3) { _ in Circle().fill(.white.opacity(0.58)).frame(width: 2, height: 2) }
-          }
-        }.frame(width: 28, height: expanded ? 86 : 58).contentShape(Rectangle())
-      }
-      .accessibilityLabel(expanded ? "收起远程操作" : "展开远程操作")
-      .help("点击展开或收起，拖动可调整位置")
-      .simultaneousGesture(
-        DragGesture(minimumDistance: 5, coordinateSpace: .global)
-          .updating($translation) { value, state, _ in state = value.translation.height }
-          .onEnded { value in
-            position = min(1, max(0, position + value.translation.height / max(1, travel)))
-          })
+      handle
     }
     .buttonStyle(.plain)
     .foregroundStyle(.white)
     .environment(\.colorScheme, .dark)
-    .background(
-      Color(red: 0.07, green: 0.09, blue: 0.13).opacity(expanded ? 0.94 : hovering ? 0.88 : 0.58)
-    )
+    .background(Color(red: 0.07, green: 0.09, blue: 0.13).opacity(backgroundOpacity))
     .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
     .overlay {
       RoundedRectangle(cornerRadius: 14).strokeBorder(.white.opacity(0.2)).allowsHitTesting(false)
@@ -235,8 +214,46 @@ private struct SessionControls: View {
       if !inside && expanded { scheduleHide() }
     }
     .onDisappear { hide?.cancel() }
-    .offset(y: min(travel / 2, max(-travel / 2, (position - 0.5) * travel + translation)))
+    .offset(y: verticalOffset)
     .padding(.trailing, 8)
+  }
+
+  private var verticalOffset: CGFloat {
+    let halfTravel = travel / 2
+    let offset = (position - 0.5) * travel + translation
+    return min(halfTravel, max(-halfTravel, offset))
+  }
+
+  private var backgroundOpacity: Double {
+    if expanded { return 0.94 }
+    return hovering ? 0.88 : 0.58
+  }
+
+  private var dragGesture: some Gesture {
+    DragGesture(minimumDistance: 5, coordinateSpace: .global)
+      .updating($translation) { value, state, _ in state = value.translation.height }
+      .onEnded { value in
+        let delta = value.translation.height / max(1, travel)
+        position = min(1, max(0, position + delta))
+      }
+  }
+
+  private var handle: some View {
+    Button {
+      toggle(!expanded)
+    } label: {
+      VStack(spacing: 7) {
+        Circle().fill(statusColor).frame(width: 6, height: 6)
+        Image(systemName: expanded ? "chevron.right" : "chevron.left")
+          .font(.system(size: 12, weight: .semibold))
+        HStack(spacing: 2) {
+          ForEach(0..<3) { _ in Circle().fill(.white.opacity(0.58)).frame(width: 2, height: 2) }
+        }
+      }.frame(width: 28, height: expanded ? 86 : 58).contentShape(Rectangle())
+    }
+    .accessibilityLabel(expanded ? "收起远程操作" : "展开远程操作")
+    .help("点击展开或收起，拖动可调整位置")
+    .simultaneousGesture(dragGesture)
   }
 
   private var panel: some View {
