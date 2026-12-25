@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+    <key>CFBundleIdentifier</key><string>app.yaochuang.desktop</string>
+    <key>CFBundleDisplayName</key><string>遥窗</string>
+    <key>CFBundleName</key><string>遥窗</string>
+    <key>CFBundleExecutable</key><string>YaoChuang</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundleVersion</key><string>11</string>
+    <key>CFBundleShortVersionString</key><string>2.9</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleLocalizations</key><array><string>zh-Hans</string></array>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+    <key>NSLocalNetworkUsageDescription</key><string>遥窗需要访问本地网络，以便查找和连接已授权的遥窗、VNC 或 Windows RDP 设备。</string>
+    <key>NSBonjourServices</key><array><string>_yaochuang._tcp</string><string>_rfb._tcp</string></array>
+    <key>NSScreenCaptureUsageDescription</key><string>仅在你同意共享后，将主屏幕实时传给配对的 Mac。</string>
+    <key>NSHighResolutionCapable</key><true/>
+</dict></plist>

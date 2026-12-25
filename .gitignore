@@ -1,0 +1,25 @@
+.build/
+dist/
+.swiftpm/
+.DS_Store
+.*-log
+
+.rdp/
+Archive/
+
+# Local settings, private material and generated artifacts
+xcuserdata/
+DerivedData/
+.env
+.env.*
+*.log
+*.app/
+*.dSYM/
+*.zip
+*.key
+*.pem
+*.p12
+*.pfx
+*.sam
+*.mobileprovision
+*.provisionprofile
