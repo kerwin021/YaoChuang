@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct Guide: View {
+  private let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "开发版"
   @State var mode: ConnectionMode
   @Environment(\.dismiss) private var dismiss
 
@@ -46,7 +47,7 @@ struct Guide: View {
         .padding(14).background(blue.opacity(0.07), in: .rect(cornerRadius: 12))
       }
       HStack {
-        Text("遥窗 2.9.1  ·  " + mode.rawValue).font(.caption).foregroundStyle(
+        Text("遥窗 " + version + "  ·  " + mode.rawValue).font(.caption).foregroundStyle(
           .secondary)
         Spacer()
         Button("完成") { dismiss() }.keyboardShortcut(.defaultAction)

@@ -24,6 +24,7 @@ struct Checks {
       return
     }
     try await test.run()
+    testUpdateGate()
     let runner = Self()
     try await DisplayTests.check()
     try RDPChecks.validate()
@@ -58,6 +59,25 @@ struct Checks {
     print(
       "PASS: addresses, history, one-time invitations, encrypted transfer, incorrect-key rejection")
   }
+  static func testUpdateGate() {
+    let gate = UpdateGate()
+    var installed = 0
+    for state in 0..<16 {
+      let blocked = UpdateGate.blocked(
+        connecting: state & 1 != 0, viewing: state & 2 != 0,
+        login: state & 4 != 0, sharing: state & 8 != 0)
+      equal(blocked, state != 0)
+    }
+    precondition(!gate.postpone(ifBlocked: false) { installed += 1 })
+    precondition(gate.postpone(ifBlocked: true) { installed += 1 })
+    gate.resumeIfIdle(blocked: true)
+    equal(installed, 0)
+    gate.resumeIfIdle(blocked: false)
+    gate.resumeIfIdle(blocked: false)
+    equal(installed, 1)
+    print("PASS: update deferral for login, connecting, viewing and sharing, single resume")
+  }
+
   func testAddresses() throws {
     for (input, expected) in [
       ("  Studio.local.:49580/\n", "studio.local"),

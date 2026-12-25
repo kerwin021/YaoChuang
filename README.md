@@ -6,7 +6,7 @@
 
 在一个原生 macOS 窗口里连接 Mac 和 Windows 桌面。两台电脑需要在同一局域网，或通过已有的 VPN 互通。
 
-[从源码构建](#快速开始) · [报告问题或建议](https://github.com/kerwin021/YaoChuang/issues/new/choose) · [参与开发](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT 许可证](LICENSE)
+[下载最新版](https://github.com/kerwin021/YaoChuang/releases/latest) · [从源码构建](#快速开始) · [报告问题或建议](https://github.com/kerwin021/YaoChuang/issues/new/choose) · [参与开发](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [MIT 许可证](LICENSE)
 
 | 首页选择 | 被控端准备 | 连接方式 |
 | --- | --- | --- |
@@ -14,9 +14,20 @@
 | **双端遥窗** | 两端安装遥窗，macOS 14 或更高版本 | 加密直连、一次性邀请、三档画质 |
 | **Windows RDP** | 支持远程桌面的 Windows 电脑，开启 RDP 和 NLA | 账号密码登录，最高请求 5K，在遥窗窗口内显示 |
 
+## 安装与更新
+
+适用于 macOS 14 及以上的 Apple 芯片和 Intel Mac。在[发布页](https://github.com/kerwin021/YaoChuang/releases/latest)下载 DMG，将「遥窗」拖到「应用程序」。也可以解压 ZIP 后复制。退出旧版后，再从「应用程序」打开新版。
+
+**2.10.0 使用本地临时签名，未经 Apple 公证。** 如果 macOS 阻止打开，请按下方步骤从源码构建。2.9.1 及更早版本需要先手动升级一次。
+
+- 在 macOS 菜单栏选择「遥窗 → 检查更新…」。通过「版本记录」可以查看更新说明和历史安装包。
+- 默认每天向 GitHub 检查一次，可在「遥窗」菜单中关闭。后台自动下载默认关闭，开启后可在退出时安装。更新检查不提交连接地址、登录信息或桌面内容。
+- 登录、连接中、查看远程桌面或打开共享面板时会暂停检查。已确认的更新遇到会话时会延后重启。请先结束会话、关闭共享面板。
+- Sparkle 会验证更新清单的签名和应用标识，再验证更新包的签名。验证失败时请保留当前版本并通过发布页核对。
+
 ## 快速开始
 
-遥窗 2.9.1 以源码发布。在 macOS 14 或更高版本上，准备好 Xcode 或命令行开发工具（含 Swift 6 和 macOS SDK）、Python 3 和 pip、Perl。首次构建需要联网下载和编译 Windows 远程桌面组件。
+在 macOS 14 或更高版本上，准备好 Xcode 或命令行开发工具（含 Swift 6 和 macOS SDK）、Python 3 和 pip、Perl。首次构建需要联网下载 Sparkle 和 Windows 远程桌面组件。
 
 ```sh
 git clone https://github.com/kerwin021/YaoChuang.git
@@ -63,7 +74,7 @@ open dist/遥窗.app
 
 ## 双端遥窗
 
-1. 将 `dist/遥窗.zip` 复制到另一台 Mac，解压。两端均使用 2.2 至 2.9.1 版「遥窗」。旧版长邀请码与新版不兼容。建议先拖到「应用程序」再配置权限。
+1. 在另一台 Mac 上也安装「遥窗」，建议两端使用相同的最新版本。旧版长邀请码与新版不兼容。建议先拖到「应用程序」再配置权限。
 2. **被控 Mac** 点右上角「共享」。授权屏幕录制。需要键鼠时，再授权辅助功能。若系统要求重新打开应用，按提示操作。权限只需在被控端申请。
 3. **被控 Mac** 点「生成一次性邀请」。选一个控制端能访问的地址，例如同一 Wi-Fi 下的局域网 IP、VPN 分配的 IP。将 4 位数字邀请码告诉控制端。也可以点「复制邀请」，通过可信渠道发送含地址和邀请码的完整邀请。请勿公开邀请。
 4. **控制端** 从「附近设备」选择被控 Mac 或输入地址，再填写 4 位邀请码，开头的 0 也要输入。也可将整条邀请粘贴进遥窗首页，按回车。只在遥窗内粘贴邀请，无需在浏览器里打开。
@@ -123,7 +134,10 @@ RDP 测试仅在 127.0.0.1:49583 启动独立的 FreeRDP 模拟服务，使用�
 遥窗原创代码采用 [MIT 许可证](LICENSE)，允许修改、分发和商用。分发副本或主要部分时请保留版权和许可声明。第三方组件沿用各自的许可证。
 
 - [Swift Crypto 与 BoringSSL 的来源](Vendor/README.md) · [Swift Crypto 许可证](Vendor/LICENSE.txt) · [NOTICE](Vendor/NOTICE.txt) · [BoringSSL 许可证](Vendor/BoringSSL-LICENSE.txt)
+- [Sparkle 2.11.1](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.1) · [许可证](Vendor/Sparkle-LICENSE.txt)
 - [FreeRDP 许可证](RDP/FreeRDP-LICENSE.txt) · [OpenSSL 许可证](RDP/OpenSSL-LICENSE.txt)
+
+维护者可参阅[打包、签名和发布流程](Releases/README.md)。
 
 ## 参考资料
 

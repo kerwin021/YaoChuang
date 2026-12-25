@@ -23,3 +23,7 @@ DerivedData/
 *.sam
 *.mobileprovision
 *.provisionprofile
+*.dmg
+*.ed25519
+*.p8
+__pycache__/

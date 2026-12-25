@@ -18,6 +18,8 @@ jobs:
         with:
           persist-credentials: false
       - name: Build app and checks
-        run: swift build
+        run: |
+          swift package resolve || swift package resolve
+          swift build
       - name: Run local connection and video checks
         run: swift run --skip-build Checks

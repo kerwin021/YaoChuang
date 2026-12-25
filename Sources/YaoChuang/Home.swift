@@ -4,12 +4,11 @@ import SwiftUI
 let blue = Color(red: 0.10, green: 0.40, blue: 0.95)
 
 struct Home: View {
-  @StateObject private var model = Connections()
+  @ObservedObject var model: Connections
   @Environment(\.colorScheme) private var theme
   @FocusState private var editing: Bool
   @State private var network = false
   @State private var guide = false
-  @State private var sharing = false
   @State private var confirmClear = false
   @State private var hover = false
 
@@ -67,12 +66,13 @@ struct Home: View {
       .background(theme == .dark ? Color.white.opacity(0.025) : Color.black.opacity(0.017))
     }
     .frame(width: 464, height: homeHeight)
+    .disabled(model.restarting)
     .toolbar {
       ToolbarItem(placement: .automatic) { Spacer() }
       ToolbarItem(placement: .automatic) {
-        Button("共享") { sharing = true }
+        Button("共享") { model.sharing = true }
           .help("共享此 Mac")
-          .disabled(model.busy || model.viewing)
+          .disabled(model.busy || model.viewing || model.restarting)
       }
     }
     .background {
@@ -86,7 +86,7 @@ struct Home: View {
     }
     .onReceive(NotificationCenter.default.publisher(for: .guide)) { _ in guide = true }
     .sheet(isPresented: $guide) { Guide(mode: model.mode) }
-    .sheet(isPresented: $sharing) { Share() }
+    .sheet(isPresented: $model.sharing) { Share() }
     .sheet(item: $model.certificate) { cert in
       CertificatePrompt(cert: cert, confirm: model.confirmCertificate)
     }

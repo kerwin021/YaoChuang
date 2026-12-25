@@ -35,6 +35,12 @@ final class Connections: NSObject, ObservableObject {
   @Published var pairingCode = ""
   @Published var progress = "正在连接"
   @Published var viewing = false
+  @Published var sharing = false
+  @Published var restarting = false
+  var blocksUpdates: Bool {
+    UpdateGate.blocked(
+      connecting: busy, viewing: viewing, login: needsCode || certificate != nil, sharing: sharing)
+  }
   private var pendingName: String?
   private var channel: Channel?
   private var desktop: Desktop?
@@ -118,7 +124,7 @@ final class Connections: NSObject, ObservableObject {
   }
 
   func connect(_ text: String, name: String? = nil) {
-    guard !busy, !viewing else { return }
+    guard !restarting, !busy, !viewing else { return }
     error = nil
     pendingName = name
     let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)

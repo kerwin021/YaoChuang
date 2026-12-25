@@ -6,8 +6,8 @@
     <key>CFBundleName</key><string>遥窗</string>
     <key>CFBundleExecutable</key><string>YaoChuang</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
-    <key>CFBundleVersion</key><string>12</string>
-    <key>CFBundleShortVersionString</key><string>2.9.1</string>
+    <key>CFBundleVersion</key><string>13</string>
+    <key>CFBundleShortVersionString</key><string>2.10.0</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
     <key>CFBundleLocalizations</key><array><string>zh-Hans</string></array>
@@ -17,4 +17,15 @@
     <key>NSBonjourServices</key><array><string>_yaochuang._tcp</string><string>_rfb._tcp</string></array>
     <key>NSScreenCaptureUsageDescription</key><string>仅在你同意共享后，将主屏幕实时传给配对的 Mac。</string>
     <key>NSHighResolutionCapable</key><true/>
+    <key>SUFeedURL</key><string>https://github.com/kerwin021/YaoChuang/releases/latest/download/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>v9avfQWRmzL+qEBMOiFFQ1IaZB4OqCeXXmhVbQvHjyg=</string>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SURequireFeedBundleIdentifier</key><true/>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SUAllowsKeyRotationBeforeExtraction</key><false/>
+    <key>SUAllowsPackageUpdates</key><false/>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUEnableSystemProfiling</key><false/>
+    <key>SUAutomaticallyUpdate</key><false/>
+    <key>SUScheduledCheckInterval</key><integer>86400</integer>
 </dict></plist>

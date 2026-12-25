@@ -20,6 +20,9 @@
 | `swift run Checks` | 检查地址、配对、VNC、视频编解码和输入映射等 |
 | `./Scripts/check-rdp.sh` | 用本机模拟服务检查 RDP，首次运行需构建依赖 |
 | `./Scripts/build.sh` | 打包通用应用，包含 Windows 连接助手和许可文件 |
+| `./Scripts/package.sh` | 运行测试并生成通用 DMG、ZIP 和 SHA-256 校验文件 |
+
+发布并签署正式更新请参考[维护者指南](Releases/README.md)。Fork 发行独立应用时，请更改应用标识、更新地址和签名公钥，避免收到遥窗的官方更新。
 
 运行应用时请打开 `dist/遥窗.app`。需要测试界面时，可参照[构建和验证](README.md#构建和验证)启动 VNC 或双端模式的本机测试图。这样无需对外共享真实桌面。
 
